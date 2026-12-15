@@ -1,569 +1,465 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ROYAL PAINTER</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ROYAL PAINTER</title>
+  <meta name="description" content="Royal Painter: premium interior, exterior, commercial and texture painting. Transforming houses into homes, and dreams into vibrant realities.">
+  <meta name="theme-color" content="#0f0e0d">
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Mark that JavaScript is on, so reveal animations can hide content until it scrolls in -->
+  <script>
+    document.documentElement.classList.add('js');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+  </script>
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+  <!-- Lenis (smooth scroll) CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
 
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Manrope:wght@300..700&display=swap">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="Assets/style.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="Assets/style.css">
 </head>
 <body>
 
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <img src="Assets/images/toplogo2.png" alt="" class="loader-logo">
+    <div class="loader-bar"><span></span></div>
+  </div>
 
+  <!-- Scroll progress -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
-    <!-- header started  -->
-    <header >
-    
-     
-        <!-- Navbar -->
-      <nav class="navbar navbar-expand-lg navbar-light mainnavbar  fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">
-                <img src="Assets/images/toplogo2.png" class="img-fluid toplogo" alt="LOGO">
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                    <li class="nav-item ms-4">
-                        <a class="nav-link active" aria-current="page" href="#Homesec">HOME</a>
-                    </li>
-                    <li class="nav-item ms-4">
-                        <a class="nav-link active" aria-current="page" href="#aboutsec">ABOUT US</a>
-                    </li>
-                      <li class="nav-item ms-4">
-                        <a class="nav-link active" aria-current="page" href="#servicesec">OUR SERVICES</a>
-                      </li>
-                      <li class="nav-item ms-4">
-                        <a class="nav-link active" aria-current="page" href="#gallerysec">GALLERY</a>
-                      </li>
-                      <li class="nav-item ms-4">
-                        <a class="nav-link active" aria-current="page" href="#testisec">TESTIMONIAL</a>
-                      </li>
-                      <li class="nav-item ms-4">
-                        <a class="nav-link active" aria-current="page" href="#footercontant">CONTACT US</a>
-                      </li>
-                      
-                    </ul>
-                  </div>
-              </div>
-          </nav>
-    <!-- End Navbar -->
-       
-
-        
-    <div class="swiper mySwiper" id="Homesec">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide">
-          <img src="Assets/images/slide1.jpg" class="img-fluid" alt="" />
-        </div>
-        <div class="swiper-slide">
-          <img src="Assets/images/slide2.jpg" class="img-fluid" alt="" />
-        </div>
-        <div class="swiper-slide">
-          <img src="Assets/images/slide3.jpg" class="img-fluid" alt="" />
+  <!-- ================= HEADER ================= -->
+  <header>
+    <nav class="navbar navbar-expand-lg site-nav fixed-top" id="siteNav" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand" href="#home" aria-label="Royal Painter home">
+          <img src="Assets/images/toplogo2.png" class="toplogo" alt="Royal Painter">
+        </a>
+        <button class="navbar-toggler nav-burger" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span></span><span></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
+            <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+            <li class="nav-item ms-lg-3"><a class="btn-royal btn-sm-royal" href="#contact">Free Quote</a></li>
+          </ul>
         </div>
       </div>
-      <div class="swiper-button-next"></div>
-      <div class="swiper-button-prev"></div>
-      <div class="swiper-pagination"></div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="swiper hero-swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><div class="hero-bg" style="background-image:url('Assets/images/slide2.jpg')"></div></div>
+          <div class="swiper-slide"><div class="hero-bg" style="background-image:url('Assets/images/slide3.jpg')"></div></div>
+          <div class="swiper-slide"><div class="hero-bg hero-bg-right" style="background-image:url('Assets/images/slide1.jpg')"></div></div>
+        </div>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <p class="eyebrow hero-anim">Premium Painting Contractors</p>
+        <h1 class="hero-title">
+          <span class="line"><span>Transforming houses</span></span>
+          <span class="line"><span>into <em>homes</em>, and dreams</span></span>
+          <span class="line"><span>into vibrant realities.</span></span>
+        </h1>
+        <p class="hero-lead hero-anim">Interior, exterior, commercial and designer finishes, crafted with precision and an eye for detail.</p>
+        <div class="hero-actions hero-anim">
+          <a href="#contact" class="btn-royal">Get a Free Quote <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#gallery" class="btn-ghost">View Our Work</a>
+        </div>
+      </div>
+
+      <div class="container hero-bottom">
+        <div class="hero-pagination" aria-hidden="true"></div>
+        <div class="hero-arrows">
+          <button class="hero-prev" type="button" aria-label="Previous slide"><i class="fa-solid fa-arrow-left"></i></button>
+          <button class="hero-next" type="button" aria-label="Next slide"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll down">
+        <span class="mouse"><span class="wheel"></span></span>
+        <span class="scroll-cue-text">Scroll</span>
+      </a>
+    </section>
+  </header>
+
+  <!-- Marquee strip -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Interior Painting</span><i>✦</i><span>Exterior Painting</span><i>✦</i><span>Wood Polish</span><i>✦</i><span>Texture Walls</span><i>✦</i><span>Designer Wallpaper</span><i>✦</i><span>Metal Painting</span><i>✦</i><span>Color Consultation</span><i>✦</i>
+      <span>Interior Painting</span><i>✦</i><span>Exterior Painting</span><i>✦</i><span>Wood Polish</span><i>✦</i><span>Texture Walls</span><i>✦</i><span>Designer Wallpaper</span><i>✦</i><span>Metal Painting</span><i>✦</i><span>Color Consultation</span><i>✦</i>
     </div>
+  </div>
 
-    <!-- swipper End -->
+  <main>
 
-      <!-- Swiper -->
-    </header>
-    <!-- header closed -->
-
-
-<!--------------------------------------->
-
-
-   <!-- about section started  -->
-   <section id="aboutsec">
-    <div class="aboutmain container-fluid mt-5  ">
-      <div class="row ">
-        <div class="abouthead">
-          <h2 class="text-center mt-5">ABOUT US</h2>
-          <hr>
-        <p class="text-center mt-2">
-          "Transforming houses into homes, and dreams into vibrant
-          realities."
-        </p>
+    <!-- ================= ABOUT ================= -->
+    <section class="section section-light about" id="about">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6">
+            <div class="about-media">
+              <div class="about-img reveal-img">
+                <img src="Assets/images/aboutimg.jpg" alt="Painter rolling fresh paint onto a wall" loading="lazy" data-parallax>
+              </div>
+              <div class="about-badge reveal">
+                <i class="fa-solid fa-award"></i>
+                <div>
+                  <strong>Free</strong>
+                  <span>Consultation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <p class="eyebrow reveal">About Us</p>
+            <h2 class="section-title reveal">More than paint contractors. <em>Artisans</em> of space.</h2>
+            <p class="reveal">At Royal Painter, we're artisans, visionaries and creators of spaces that inspire. With a passion for precision and an eye for detail, we transform ordinary rooms into extraordinary experiences. Our journey began with a simple belief: every stroke of the brush holds the power to enhance not just walls, but lives.</p>
+            <p class="reveal">With years of hands-on expertise, we've mastered colour, texture and technique. From cozy homes to bustling businesses, we're here to elevate your surroundings and leave a lasting impression.</p>
+            <ul class="about-points reveal-stagger">
+              <li><i class="fa-solid fa-shield-halved"></i> Fully licensed &amp; insured</li>
+              <li><i class="fa-solid fa-gem"></i> Premium quality materials</li>
+              <li><i class="fa-solid fa-clock"></i> On-time, clean work</li>
+              <li><i class="fa-solid fa-comments"></i> Free consultation</li>
+            </ul>
+          </div>
         </div>
-        <div class="col-12 col-md-6 mb-3  p-3 aboutimg">
-          <img src="Assets/images/aboutimg.png" class="img-fluid" />
+
+        <!-- EDIT: put your real numbers in data-count below -->
+        <div class="stats reveal-stagger">
+          <div class="stat"><span class="stat-num" data-count="10" data-suffix="+">0</span><span class="stat-label">Years of Experience</span></div>
+          <div class="stat"><span class="stat-num" data-count="500" data-suffix="+">0</span><span class="stat-label">Projects Completed</span></div>
+          <div class="stat"><span class="stat-num" data-count="450" data-suffix="+">0</span><span class="stat-label">Happy Clients</span></div>
+          <div class="stat"><span class="stat-num" data-count="100" data-suffix="%">0</span><span class="stat-label">Satisfaction Guarantee</span></div>
         </div>
-        <div class="col-12 col-md-6 mt-3 aboutpra">
-          <p >
-            At Royal painter , we're more than just paint contractors — we're
-            artisans, visionaries, and creators of spaces that inspire. <br> With a
-            passion for precision and an eye for detail, we transform ordinary
-            rooms into extraordinary experiences. Our journey began with a
-            simple belief: that every stroke of the brush holds the power to
-            enhance not just walls, but lives. <br><br>  years of expertise under
-            our belt, we've mastered the art of color, texture, and technique,
-            allowing us to breathe life into your wildest ideas. From cozy
-            homes to bustling businesses, we're here to elevate your
-            surroundings and leave a lasting impression.<br>  Trust Royal painter
-            to bring beauty, warmth, and character to every project we touch .
-          </p>
-          <p >
-            We are a team of experienced and professional painting
-            contractors who are dedicated to providing our customers with the
-            highest quality services possible. We take pride in our work and
-            always strive to exceed our customers' expectations.<br><br> We offer a
-            wide range of painting services, including interior and exterior
-            painting, staining, and refinishing. We also offer a variety of
-            specialty services, such as faux painting and murals. We are fully
-            licensed and insured, and we offer a free consultation to all of
-            our potential customers.
-          </p> 
-          </p>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="section section-dark services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Our Services</p>
+          <h2 class="section-title reveal">Everything your walls <em>deserve</em>.</h2>
         </div>
+
+        <div class="service-grid reveal-stagger">
+          <article class="service-card">
+            <span class="service-no">01</span>
+            <div class="service-icon"><i class="fa-solid fa-paint-roller"></i></div>
+            <h3>Interior Painting</h3>
+            <p>Transform the ambiance of your interior spaces. From single rooms to entire properties, we deliver flawless finishes that breathe new life into your home or business.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-no">02</span>
+            <div class="service-icon"><i class="fa-solid fa-brush"></i></div>
+            <h3>Exterior Painting</h3>
+            <p>Protect and beautify the outside of your property. Our skilled painters use top-quality materials and techniques for durable finishes that stand up to the elements.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-no">03</span>
+            <div class="service-icon"><i class="fa-solid fa-fill-drip"></i></div>
+            <h3>Commercial Painting</h3>
+            <p>Enhance the professional look of your commercial property, with flexible scheduling that keeps disruption to your operations to a minimum.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-no">04</span>
+            <div class="service-icon"><i class="fa-solid fa-spray-can"></i></div>
+            <h3>Specialty Finishes</h3>
+            <p>Add character to any space with faux finishes, textured coatings, wood polish and decorative techniques, custom designs that make a lasting impression.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-no">05</span>
+            <div class="service-icon"><i class="fa-solid fa-swatchbook"></i></div>
+            <h3>Color Consultation</h3>
+            <p>Take the guesswork out of choosing colours. Our consultants help you select hues that complement your space and achieve exactly the look you desire.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-no">06</span>
+            <div class="service-icon"><i class="fa-solid fa-paintbrush"></i></div>
+            <h3>Satisfaction Guarantee</h3>
+            <p>Your satisfaction is our top priority. We stand behind our workmanship and materials, and we're committed to results that exceed your expectations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section class="section section-light process" id="process">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">How We Work</p>
+          <h2 class="section-title reveal">A simple, <em>stress-free</em> process.</h2>
+        </div>
+
+        <div class="process-wrap">
+          <div class="process-line" aria-hidden="true"><span id="processLine"></span></div>
+          <ol class="process-steps reveal-stagger">
+            <li class="process-step">
+              <span class="step-dot">1</span>
+              <h3>Free Consultation</h3>
+              <p>We visit your space, understand your ideas and give you a clear quote.</p>
+            </li>
+            <li class="process-step">
+              <span class="step-dot">2</span>
+              <h3>Choose Colours</h3>
+              <p>Pick shades, textures and finishes with our expert colour guidance.</p>
+            </li>
+            <li class="process-step">
+              <span class="step-dot">3</span>
+              <h3>Prep &amp; Paint</h3>
+              <p>Furniture covered, surfaces prepared, then painted with precision.</p>
+            </li>
+            <li class="process-step">
+              <span class="step-dot">4</span>
+              <h3>Final Walkthrough</h3>
+              <p>We inspect every detail with you and leave the space spotless.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section class="section section-dark gallery" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Gallery</p>
+          <h2 class="section-title reveal">Our recent <em>work</em>.</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="g-item g-tall reveal-img"><img src="Assets/images/gimg2.jpg" alt="Living room with a blue accent wall" loading="lazy"><figcaption><span>Interior</span>Accent Wall Painting</figcaption></figure>
+          <figure class="g-item reveal-img"><img src="Assets/images/gimg1.jpg" alt="Carved wooden door with fresh polish" loading="lazy"><figcaption><span>Wood</span>Wood Polish</figcaption></figure>
+          <figure class="g-item reveal-img"><img src="Assets/images/gimg3.jpg" alt="Painter rolling paint onto a metal beam" loading="lazy"><figcaption><span>Metal</span>Metal Painting</figcaption></figure>
+          <figure class="g-item g-wide reveal-img"><img src="Assets/images/gimg7.jpg" alt="Bedroom with a wooden panel feature wall" loading="lazy"><figcaption><span>Interior</span>Wood Panel Feature Wall</figcaption></figure>
+          <figure class="g-item reveal-img"><img src="Assets/images/gimg4.jpg" alt="Red brick wall texture" loading="lazy"><figcaption><span>Texture</span>Brick Wall Texture</figcaption></figure>
+          <figure class="g-item g-tall reveal-img"><img src="Assets/images/gimg8.jpg" alt="Living room with a 3D patterned wall" loading="lazy"><figcaption><span>Texture</span>3D Pattern Wall</figcaption></figure>
+          <figure class="g-item reveal-img"><img src="Assets/images/gimg5.jpg" alt="Dark room with designer wallpaper" loading="lazy"><figcaption><span>Wallpaper</span>Designer Wallpaper</figcaption></figure>
+          <figure class="g-item reveal-img"><img src="Assets/images/gimg6.jpg" alt="Dark wall with decorative panels and shelves" loading="lazy"><figcaption><span>Decor</span>Wall Deco Panels</figcaption></figure>
+          <figure class="g-item g-wide reveal-img"><img src="Assets/images/gimg9.jpg" alt="Room with a blue and rust texture wall" loading="lazy"><figcaption><span>Texture</span>Rustic Texture Finish</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="section section-light testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Testimonials</p>
+          <h2 class="section-title reveal">What our clients <em>say</em>.</h2>
+        </div>
+
+        <!-- EDIT: these are SAMPLE reviews. Replace the name, place and text with real customer reviews,
+             then delete the <span class="sample-tag"> lines. -->
+        <div class="swiper testi-swiper reveal">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <blockquote class="testi-card">
+                <i class="fa-solid fa-quote-left testi-quote"></i>
+                <p>Write a real customer review here. Describe the job, how it went and what the customer liked about the result.</p>
+                <footer>
+                  <span class="testi-avatar">C1</span>
+                  <span><strong>Customer Name</strong><small>Home interior</small></span>
+                </footer>
+                <span class="sample-tag">Sample</span>
+              </blockquote>
+            </div>
+            <div class="swiper-slide">
+              <blockquote class="testi-card">
+                <i class="fa-solid fa-quote-left testi-quote"></i>
+                <p>Write a real customer review here. Describe the job, how it went and what the customer liked about the result.</p>
+                <footer>
+                  <span class="testi-avatar">C2</span>
+                  <span><strong>Customer Name</strong><small>Exterior painting</small></span>
+                </footer>
+                <span class="sample-tag">Sample</span>
+              </blockquote>
+            </div>
+            <div class="swiper-slide">
+              <blockquote class="testi-card">
+                <i class="fa-solid fa-quote-left testi-quote"></i>
+                <p>Write a real customer review here. Describe the job, how it went and what the customer liked about the result.</p>
+                <footer>
+                  <span class="testi-avatar">C3</span>
+                  <span><strong>Customer Name</strong><small>Texture wall</small></span>
+                </footer>
+                <span class="sample-tag">Sample</span>
+              </blockquote>
+            </div>
+            <div class="swiper-slide">
+              <blockquote class="testi-card">
+                <i class="fa-solid fa-quote-left testi-quote"></i>
+                <p>Write a real customer review here. Describe the job, how it went and what the customer liked about the result.</p>
+                <footer>
+                  <span class="testi-avatar">C4</span>
+                  <span><strong>Customer Name</strong><small>Office painting</small></span>
+                </footer>
+                <span class="sample-tag">Sample</span>
+              </blockquote>
+            </div>
+          </div>
+          <div class="testi-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta" aria-label="Get a quote">
+      <div class="cta-bg" style="background-image:url('Assets/images/footerimg3.jpg')" data-parallax-bg></div>
+      <div class="container cta-inner">
+        <h2 class="reveal">Ready to <em>transform</em> your space?</h2>
+        <p class="reveal">Tell us about your project and get a free, no-obligation quote.</p>
+        <a href="#contact" class="btn-royal reveal">Start Your Project <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section section-dark contact" id="contact">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <p class="eyebrow reveal">Contact Us</p>
+            <h2 class="section-title reveal">Let's paint something <em>beautiful</em>.</h2>
+            <p class="reveal contact-lead">Call us, send a WhatsApp message or fill the form, and we'll get back to you quickly.</p>
+
+            <ul class="contact-list reveal-stagger">
+              <li><span class="c-icon"><i class="fa-solid fa-location-dot"></i></span><div><small>Address</small>116 Addnath Nagar</div></li>
+              <li><span class="c-icon"><i class="fa-solid fa-phone"></i></span><div><small>Phone</small><a href="tel:+919929981302">+91 99299 81302</a></div></li>
+              <li><span class="c-icon"><i class="fa-solid fa-phone-volume"></i></span><div><small>Alternate</small><a href="tel:+918003581502">+91 80035 81502</a></div></li>
+              <li><span class="c-icon"><i class="fa-solid fa-envelope"></i></span><div><small>Email</small><a href="mailto:rajvardhansingh0105@gmail.com">rajvardhansingh0105@gmail.com</a></div></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-7">
+            <form class="quote-form reveal" id="quoteForm" novalidate>
+              <h3>Request a free quote</h3>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="qName">Your name</label>
+                  <input type="text" id="qName" name="name" required autocomplete="name">
+                </div>
+                <div class="col-md-6">
+                  <label for="qPhone">Phone number</label>
+                  <input type="tel" id="qPhone" name="phone" required autocomplete="tel" inputmode="tel">
+                </div>
+                <div class="col-12">
+                  <label for="qService">Service</label>
+                  <select id="qService" name="service">
+                    <option>Interior Painting</option>
+                    <option>Exterior Painting</option>
+                    <option>Commercial Painting</option>
+                    <option>Specialty Finishes / Texture</option>
+                    <option>Wood Polish</option>
+                    <option>Wallpaper</option>
+                    <option>Color Consultation</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="qMsg">Tell us about your project</label>
+                  <textarea id="qMsg" name="message" rows="4"></textarea>
+                </div>
+              </div>
+              <p class="form-error" id="formError" role="alert"></p>
+              <button type="submit" class="btn-royal w-100"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</button>
+              <p class="form-note">Opens WhatsApp with your details filled in.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <img src="Assets/images/toplogo2.png" class="footer-logo" alt="Royal Painter">
+          <p class="footer-tag">"Transforming houses into homes, and dreams into vibrant realities."</p>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-1">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Interior Painting</a></li>
+            <li><a href="#services">Exterior Painting</a></li>
+            <li><a href="#services">Wood Polish</a></li>
+            <li><a href="#services">Metal Painting</a></li>
+            <li><a href="#services">Wall &amp; Wood Deco</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot"></i> 116 Addnath Nagar</li>
+            <li><i class="fa-solid fa-phone"></i> <a href="tel:+919929981302">+91 99299 81302</a></li>
+            <li><i class="fa-solid fa-envelope"></i> <a href="mailto:rajvardhansingh0105@gmail.com">rajvardhansingh0105@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Royal Painter. All rights reserved.</p>
+        <p>Designed by Rajvardhan Singh</p>
       </div>
     </div>
-  </section>
-  <!-- about section closed  -->
-
-
-  <!-- ------------------------------------- -->
-
-    <!-- our services started  -->
-    <section id="servicesec" class="servicemain" >
-      <div class="container-fluid ">
-        <div class="sechead ">
-          <h2 class="text-center" style="margin-top: 5rem;"> our services</h2>
-          <hr>
-        </div>
-     
-
-        <!-- 1 row started -->
-
-        <div class="row  mx-auto text-center mt-3 ">
-
-          <!-- frist ser -->
-          <div class="col-12 col-md-4   d-flex justify-content-center">
-           <div class="row d-flex justify-content-center">
-            <div class="col-12 col-md-10 sertopicon mt-4">
-              <i class="fa-solid fa-paint-roller"></i>
-            </div>
-            <div class="col-12 col-md-10  secpar">
-              <h5 class="sechead mt-4">Interior Painting</h5>
-              <p class="mt-3">Transform the ambiance of your interior spaces with our expert painting services. From single rooms to entire properties, we specialize in delivering flawless finishes that breathe new life into your home or business.</p>
-            </div>
-           </div>
-          </div>
- 
-          <!-- second ser  -->
-          <div class="col-12 col-md-4   d-flex justify-content-center">
-            <div class="row d-flex justify-content-center">
-             <div class="col-12 col-md-10 sertopicon mt-4">
-              <i class="fa-solid fa-brush"></i>
-             </div>
-             <div class="col-12 col-md-10  secpar">
-               <h5 class="sechead mt-4">Exterior Painting</h5>
-               <p class="mt-3">Protect and beautify the exterior of your property with our premium exterior painting solutions. Our skilled painters use top-quality materials and techniques to ensure durable finishes that stand up to the elements.</p>
-             </div>
-            </div>
-           </div>
-
-           <!-- therd ser  -->
-
-           <div class="col-12 col-md-4   d-flex justify-content-center">
-            <div class="row d-flex justify-content-center">
-             <div class="col-12 col-md-10 sertopicon mt-4">
-              <i class="fa-solid fa-fill-drip"></i>
-             </div>
-             <div class="col-12 col-md-10  secpar">
-               <h5 class="sechead mt-4">Commercial Painting</h5>
-               <p class="mt-3">Enhance the professional appearance of your commercial property with our commercial painting services. We understand the unique needs of businesses and offer flexible scheduling to minimize disruption  operations.</p>
-             </div>
-            </div>
-           </div>
-
-        </div>
-
-
-        <!-- 1 row end  -->
-
-
-        <!-- 2 row started  -->
-
-        <div class="row  mx-auto text-center  ">
-
-          <!-- frist ser -->
-          <div class="col-12 col-md-4   d-flex justify-content-center">
-           <div class="row d-flex justify-content-center">
-            <div class="col-12 col-md-10 sertopicon mt-4">
-              <i class="fa-solid fa-spray-can"></i>
-            </div>
-            <div class="col-12 col-md-10  secpar">
-              <h5 class="sechead mt-4">Specialty Finishes</h5>
-              <p class="mt-3">Add character and charm to any space with our specialty finishes and decorative painting techniques. From faux finishes to textured coatings, our skilled artisans can create custom designs that make a lasting impression.</p>
-            </div>
-           </div>
-          </div>
- 
-          <!-- second ser  -->
-          <div class="col-12 col-md-4   d-flex justify-content-center">
-            <div class="row d-flex justify-content-center">
-             <div class="col-12 col-md-10 sertopicon mt-4">
-              <i class="fa-solid fa-swatchbook"></i>
-             </div>
-             <div class="col-12 col-md-10  secpar">
-               <h5 class="sechead mt-4">Color Consultation</h5>
-               <p class="mt-3">Take the guesswork out of choosing paint colors with our expert color consultation services. Our experienced consultants will help you select hues that complement your space and achieve the look you desire.</p>
-             </div>
-            </div>
-           </div>
-
-           <!-- therd ser  -->
-
-           <div class="col-12 col-md-4   d-flex justify-content-center">
-            <div class="row d-flex justify-content-center">
-             <div class="col-12 col-md-10 sertopicon mt-4">
-              <i class="fa-solid fa-paintbrush"></i>
-             </div>
-             <div class="col-12 col-md-10  secpar">
-               <h5 class="sechead mt-4">Customer Satisfaction Guarantee</h5>
-               <p class="mt-3">Your satisfaction is our top priority. We stand behind our workmanship and materials, and we're committed to delivering exceptional results expectations. Your happiness is guaranteed when you choose us for your painting needs.</p>
-             </div>
-            </div>
-           </div>
-
-        </div>
-
-        <!-- 2 row end  -->
-
-
-      </div>
-    </section>
-    <!-- our services closed  -->
-
-
-    <!-- -------------------------------------- -->
-
-     <!-- GALLERY section started  -->
-     <section id="gallerysec">
-      <div class="gallerymain container-fluid mt-5 ">
-        <div class="galleryhead">
-          <h2 class="text-center  pt-5 ">GALLERY</h2> 
-          <hr>
-        </div>        
-         
-       <!-- frist row  -->
-       <div class="row d-flex justify-content-center mt-4">
-        <div class="col-12  col-md-3 mb-5">
-          <div class="media ">
-            <div class="overlay"></div>
-            <img src="Assets/images/gimg1.jpg" class="img-fluid gimages" alt="">
-          <div class="image-details">
-          <p>Wood Texture</p>
-        </div>
-          </div>
-        </div>
-        <div class="col-12  col-md-3 mb-5">
-          <div class="media ">
-            <div class="overlay"></div>
-            <img src="Assets/images/gimg2.jpg" class="img-fluid gimages" alt="">
-          <div class="image-details">
-          <p>Walls Texture</p>
-        </div>
-          </div>
-        </div>
-        <div class="col-12  col-md-3 mb-5">
-          <div class="media ">
-            <div class="overlay"></div>
-            <img src="Assets/images/gimg3.jpg" class="img-fluid gimages" alt="">
-          <div class="image-details">
-          <p>Metal Painting</p>
-        </div>
-          </div>
-        </div>
-          </div>
-
-          <!-- second row -->
-
-          <div class="row d-flex justify-content-center">
-            <div class="col-12  col-md-3 mb-5">
-              <div class="media ">
-                <div class="overlay"></div>
-                <img src="Assets/images/gimg4.jpg" class="img-fluid gimages" alt="">
-              <div class="image-details">
-              <p>Brick Wall Texture</p>
-            </div>
-              </div>
-            </div>
-            <div class="col-12  col-md-3 mb-5">
-              <div class="media ">
-                <div class="overlay"></div>
-                <img src="Assets/images/gimg5.jpg" class="img-fluid gimages" alt="">
-              <div class="image-details">
-              <p> Wallpaper</p>
-            </div>
-              </div>
-            </div>
-            <div class="col-12  col-md-3 mb-5">
-              <div class="media ">
-                <div class="overlay"></div>
-                <img src="Assets/images/gimg6.jpg" class="img-fluid gimages" alt="">
-              <div class="image-details">
-              <p>Wall Deco </p>
-            </div>
-              </div>
-            </div>
-              </div>
-
-
-                 <!-- therd row -->
-
-          <div class="row d-flex justify-content-center">
-            <div class="col-12  col-md-3 mb-5">
-              <div class="media ">
-                <div class="overlay"></div>
-                <img src="Assets/images/gimg7.jpg" class="img-fluid gimages" alt="">
-              <div class="image-details">
-              <p>Brick Wall Texture</p>
-            </div>
-              </div>
-            </div>
-            <div class="col-12  col-md-3 mb-5">
-              <div class="media ">
-                <div class="overlay"></div>
-                <img src="Assets/images/gimg8.jpg" class="img-fluid gimages" alt="">
-              <div class="image-details">
-              <p> Wallpaper</p>
-            </div>
-              </div>
-            </div>
-            <div class="col-12  col-md-3 mb-5">
-              <div class="media ">
-                <div class="overlay"></div>
-                <img src="Assets/images/gimg9.jpg" class="img-fluid gimages" alt="">
-              <div class="image-details">
-              <p>Wall Deco </p>
-            </div>
-              </div>
-            </div>
-              </div>
-
-          </div>
-       
-    </section>
-    <!-- GALLERY section closed  -->
-
-    <!------------------------------------------>
-
-
-    <!-- TESTIMONIAL started  -->
-  
-    <section class=" container mt-5 mb-3" id="testisec">
-      <div class="testimonialmain row mt-3">
-  
-        <div class="testihead">
-          <h2 class="text-center mt-5">TESTIMONIAL</h2>
-          <hr>
-        </div>
-
-
-       
-          <div class="slider">
-            <div class="slides">
-              <div class="slide">
-                <div class="testimonial ">
-                  
-                  <img src="Assets/images/testimonial-2.jpg" class="img-fluid testiimags" alt="">
-                  <h5 class="mt-3">John Doe</h5>
-                  <p class="mt-4">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Amet deleniti recusandae excepturi vero sequi dicta harum quia non in assumenda. Lorem ipsum dolor sit amet consectetur adipisicing elit. Aspernatur, vero.</p>
-                  
-                </div>
-              </div>
-              <div class="slide">
-                <div class="testimonial">
-                  
-                  <img src="Assets/images/testimonial-3.jpg" class="img-fluid testiimags" alt="">
-                  <h5 class="mt-3">- John Doe</h5>
-                   <p class="mt-4">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Amet deleniti recusandae excepturi vero sequi dicta harum quia non in assumenda. Lorem ipsum dolor sit amet consectetur adipisicing elit. Aspernatur, vero.</p>
-                  
-                </div>
-              </div>
-              <div class="slide">
-                <div class="testimonial">
-                  
-                  <img src="Assets/images/testimonial-4.jpg" class="img-fluid testiimags" alt="">
-                  <h5 class="mt-3">- John Doe</h5>
-                   <p class="mt-4">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Amet deleniti recusandae excepturi vero sequi dicta harum quia non in assumenda. Lorem ipsum dolor sit amet consectetur adipisicing elit. Aspernatur, vero.</p>
-                  
-                </div>
-              </div>
-              
-              
-            </div>
-          </div>
-  
-   
-
-      
-
-      </div>
-    </section>
-
-    <!-- TESTIMONIAL end  -->
-
-
-    <!-- ------------------------------- -->
-
-      <!-- Footer -->
-    <footer class="text-center text-lg-start mainfooter mt-5 " id="footercontant">
-
-
-      <!-- Section: Links  -->
-      <section class=" pt-5">
-          <div class="container-fluid text-center text-md-start ">
-              <!-- Grid row -->
-              <div class="row ">
-                  <!-- Grid column -->
-                  <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-3">
-                      <img src="Assets/images/toplogo2.png" class="img-fluid">
-                      <p class="mt-2 pe-3 text-center ">
-                        "Transforming houses into homes, and dreams into vibrant realities."
-                      </p>
-                  </div>
-                  <!-- Grid column -->
-
-                  <!-- Grid column -->
-                  <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
-                      <!-- Links -->
-                      <h5 class="text-uppercase text-light fw-bold mb-4">
-                        OUR SERVICES
-                      </h5>
-                      <hr class="bg-dark">
-                      <p>
-                        <a href="#!" class="text-reset text-decoration-none">Interior Painting</a>
-                      </p> 
-                      <p>
-                        <a href="#!" class="text-reset text-decoration-none">Exterior Painting</a>
-                      </p> 
-                      <p>
-                        <a href="#!" class="text-reset text-decoration-none">Wood Texture</a>
-                      </p> 
-                      <p>
-                        <a href="#!" class="text-reset text-decoration-none">Metal Painting</a>
-                      </p> 
-                      <p>
-                        <a href="#!" class="text-reset text-decoration-none">Wall and Wood Deco </a>
-                      </p>
-            
-                  </div>
-                  <!-- Grid column -->
-
-                 
-             <!-- Grid column -->
-             <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
-              <!-- Links -->
-              <h5 class="text-uppercase fw-bold mb-4">
-                CONTACT
-              </h5>
-              <hr class="bg-dark">
-              <p><i class="fas fa-home me-3"></i> 116 Addnath nagar</p>
-              <p>
-                <i class="fas fa-envelope me-3"></i>
-                rajvardhansingh0105@gmail.com
-              </p>
-              <p><i class="fas fa-phone me-3"></i> + 99299 81302</p>
-              <p><i class="fas fa-print me-3"></i> + 80035 81502</p>
-            </div>
-            <!-- Grid column -->
-                  
-
-                </div>
-              <!-- Grid row -->
-              
-          </div>
-
-
-          <div class="footer-copyright">
-            <div class="footer-copyright-wrapper">
-              <p class="footer-copyright-text">
-                <a class="footer-copyright-link" href="#" target="_self"> ©2024. | Designed By: Rajvardhan singh. | All rights reserved. </a>
-              </p>
-            </div>
-          </div>
-
-   
-      </section>
-      <!-- Section: Links  -->
-
-     
   </footer>
-  <!-- End   -->
 
-  <!------------------------------ -->
+  <!-- Floating buttons -->
+  <a class="float-wa" href="https://wa.me/919929981302" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
+  <!-- Gallery lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="lb-close" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lb-prev" type="button" aria-label="Previous image"><i class="fa-solid fa-arrow-left"></i></button>
+    <figure>
+      <img src="" alt="">
+      <figcaption></figcaption>
+    </figure>
+    <button class="lb-next" type="button" aria-label="Next image"><i class="fa-solid fa-arrow-right"></i></button>
+  </div>
 
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-
-<!-- Swiper JS -->
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-<!-- Initialize Swiper -->
-<script>
-    var swiper = new Swiper(".mySwiper", {
-        spaceBetween: 0,
-        centeredSlides: true,
-        autoplay: {
-            delay: 10000,
-            disableOnInteraction: false,
-        },
-        pagination: {
-            el: ".swiper-pagination",
-            clickable: true,
-        },
-        navigation: {
-            nextEl: false,
-            prevEl: false,
-        },
-    });
-</script>
-
-<!-- testimonial js  -->
-    <script>
-      let slideIndex = 0;
-      showSlides();
-
-      function showSlides() {
-        let i;
-        const slides = document.querySelectorAll('.slide');
-        for (i = 0; i < slides.length; i++) {
-          slides[i].style.display = 'none';
-        }
-        slideIndex++;
-        if (slideIndex > slides.length) {slideIndex = 1}
-        slides[slideIndex-1].style.display = 'block';
-        setTimeout(showSlides, 4000); // Change slide every 5 seconds
-      }
-    </script>
-<!-- End -->
-
+  <!-- Site script -->
+  <script src="Assets/script.js"></script>
 </body>
 </html>
